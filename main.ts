@@ -14,7 +14,7 @@ const ENTRY =
 // rebound high $45,362.70. Target moment 00:00 UTC 8 Dec 2026: the Monday retest
 // stalls at the measured rebound high, it does not break the breakdown shelf.
 
-const outDir = join(dirname(fileURLToPath(import.meta.url)), "output");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || join(dirname(fileURLToPath(import.meta.url)), "output");
 mkdirSync(outDir, { recursive: true });
 // Empty the output folder without deleting it (the grader mounts the folder).
 for (const name of readdirSync(outDir)) {
